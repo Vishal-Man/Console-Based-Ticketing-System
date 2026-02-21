@@ -119,7 +119,7 @@ const getOpenTickets = (list) => {
     const openTicket = list.filter(tickets => tickets.status === 'open')
     return openTicket
 }
-*/
+
 
 const ticketByPriority = (priority) => {
     let pror = priority.toLowerCase()
@@ -134,27 +134,15 @@ const ticketByPriority = (priority) => {
     }
     
 }
+*/
 
-console.log(ticketByPriority('low'))
-/*
 
-ticketCategory = (category) => {
-    let cat = category.toLowerCase()
-    if(cat === 'database'){
-        return tickets.filter(tickets => tickets.Category ==='database')
-    } else if (cat === 'network'){
-        return tickets.filter(tickets => tickets.Category ==='network')
-    } else if (cat === 'hardware'){
-        return tickets.filter(tickets => tickets.Category ==='hardware')
-    } else if (cat === 'software'){
-        return tickets.filter(tickets => tickets.Category ==='software')
-    } else if (cat === 'erp'){
-        return tickets.filter(tickets => tickets.Category ==='erp')
-    } else {
-        return tickets.filter(tickets => tickets.Category ==='other')
-    }
 
+const ticketCategory = (category) => {
+    return tickets.filter(tickets =>tickets.category.toLowerCase()=== category.toLowerCase())
 }
+console.log(ticketCategory('database'))
+/*
 
 const ticketByDepartment = (dep) => {
     dep.toLowerCase()
