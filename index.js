@@ -93,6 +93,8 @@ const tickets = [
     status: "open",
     priority: "high",
     category: "backend",
+    Department: "Security",
+    assignedTo: "He",
     createdAt: "2026-02-18"
   },
   {
@@ -102,6 +104,8 @@ const tickets = [
     status: "closed",
     priority: "medium",
     category: "frontend",
+    Department: "devs",
+    assignedTo: "Me",
     createdAt: "2026-02-17"
   },
   {
@@ -111,6 +115,8 @@ const tickets = [
     status: "open",
     Priority: "low",
     category: "database",
+     Department: "Data",
+    assignedTo: "Ve",
     createdAt: "2026-02-16"
   }
 ];
@@ -134,36 +140,45 @@ const ticketByPriority = (priority) => {
     }
     
 }
-*/
-
-
 
 const ticketCategory = (category) => {
     return tickets.filter(tickets =>tickets.category.toLowerCase()=== category.toLowerCase())
 }
-console.log(ticketCategory('database'))
-/*
 
 const ticketByDepartment = (dep) => {
-    dep.toLowerCase()
-    if(dep ==='production') {
-        return tickets.filter(tickets => tickets.Department ==='production')
+    D = dep.toLowerCase()
+    if(D) {
+        return tickets.filter(tickets => tickets.Department ===dep)
     }
 }
+
 
 const myTicket = (assignedto) => {
     if (assignedto) {
-        return tickets.filter(tickets=> tickets.AssignedTo === assignedto)
+        return tickets.filter(tickets=> tickets.assignedTo === assignedto)
     }
 }
+*/
 
-const sortByPriortiy = () => {
-    const sortPriority =  tickets.filter(tickets => tickets.Priority === 'critical') + 
-        tickets.filter(tickets => tickets.Priority === 'high') + 
-        tickets.filter(tickets => tickets.Priority === 'medium') + 
-        tickets.filter(tickets => tickets.Priority === 'low')
-    return sortPriority
-}
+
+
+const sortByPriority = () => {
+  const priorityOrder = {
+    critical: 1,
+    high: 2,
+    medium: 3,
+    low: 4
+  };
+
+  return [...tickets].sort((a, b) => 
+    priorityOrder[a.priority.toLowerCase()] - 
+    priorityOrder[b.priority.toLowerCase()]
+  );
+};
+console.log(sortByPriority())
+
+/*
+
 const sortByAge = () => {
 
 }
